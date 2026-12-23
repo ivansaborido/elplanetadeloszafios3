@@ -2,7 +2,7 @@
 
 Juego de mundo abierto en 3D sobre la última parte de la trilogía de humor de Marco Antonio Saborido Domínguez. Una idea de Iván Saborido Domínguez. Para mayores de 18.
 
-49 personajes a elegir, 15 misiones y el mapa del libro.
+49 personajes a elegir, 15 misiones y el mapa del libro. Los personajes son de recorte, cabezones y con ojazos; el mundo lleva cielos, suelos, árboles y coches realistas. Los autores de esos materiales están en `CREDITOS.md`.
 
 ## Jugar
 

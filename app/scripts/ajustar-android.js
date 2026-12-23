@@ -36,6 +36,6 @@ public class MainActivity extends BridgeActivity {
 `);
 // 3) Versión: cada compilación sube el número (la Play Store lo exige)
 const bg=path.join(A,'build.gradle');let g=fs.readFileSync(bg,'utf8');
-g=g.replace(/versionCode \d+/,'versionCode '+run).replace(/versionName "[^"]*"/,'versionName "1.0.'+run+'"');
+g=g.replace(/versionCode \d+/,'versionCode '+run).replace(/versionName "[^"]*"/,'versionName "2.0.'+run+'"');
 fs.writeFileSync(bg,g);
-console.log('Android ajustado · versión 1.0.'+run);
+console.log('Android ajustado · versión 2.0.'+run);

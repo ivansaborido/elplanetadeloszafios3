@@ -1,0 +1,8 @@
+// materiales y modelos reales (fotografías y mallas de licencia libre)
+import * as THREE from 'three';
+export const IMG={};let H=null,BUF=null;const texs={};
+export async function loadReal(A,prog){const ks=Object.keys(A.img);let n=0;await Promise.all(ks.map(async k=>{const i=new Image();i.src=A.img[k];await i.decode();IMG[k]=i;prog?.(++n/ks.length)}));A.img=null;const b=atob(A.mesh),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);A.mesh=null;const l=new DataView(u.buffer).getUint32(0,true);H=JSON.parse(new TextDecoder().decode(u.subarray(4,4+l)));BUF=u.buffer.slice(4+l)}
+export function rtex(k,srgb=1,rep=1){if(texs[k])return texs[k];const t=new THREE.Texture(IMG[k]);if(srgb)t.colorSpace=THREE.SRGBColorSpace;if(rep)t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;t.flipY=false;t.needsUpdate=true;return texs[k]=t}
+const N16=(o)=>new Int16Array(BUF,o[0],o[1]);
+export function geo(q,color){const g=new THREE.BufferGeometry(),P=N16(q.p),p=new Float32Array(P.length);for(let i=0;i<p.length;i++)p[i]=P[i]*q.q;const Nn=new Int8Array(BUF,q.n[0],q.n[1]),n=new Float32Array(Nn.length);for(let i=0;i<n.length;i++)n[i]=Nn[i]/127;const U=N16(q.u),u=new Float32Array(U.length);for(let i=0;i<u.length;i++)u[i]=U[i]*q.w;g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('normal',new THREE.BufferAttribute(n,3));g.setAttribute('uv',new THREE.BufferAttribute(u,2));g.setIndex(new THREE.BufferAttribute(q.b?new Uint32Array(BUF,q.i[0],q.i[1]):new Uint16Array(BUF,q.i[0],q.i[1]),1));return g}
+export const treeParts=k=>H.tree[k];export const carDef=k=>H.car[k];
