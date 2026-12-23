@@ -1,0 +1,13 @@
+{
+  "appId": "com.planetazafios.tres",
+  "appName": "Zafios III",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#14101f",
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false
+  },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 1500, "backgroundColor": "#14101f" }
+  }
+}
