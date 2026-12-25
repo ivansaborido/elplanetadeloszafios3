@@ -2,7 +2,7 @@
 
 Juego de mundo abierto en 3D sobre la última parte de la trilogía de humor de Marco Antonio Saborido Domínguez. Una idea de Iván Saborido Domínguez. Para mayores de 18.
 
-49 personajes a elegir, 15 misiones y el mapa del libro. Los personajes son de recorte, cabezones y con ojazos; el mundo lleva cielos, suelos, árboles y coches realistas. Los autores de esos materiales están en `CREDITOS.md`.
+La acción arranca en Guadalcacín, hecho a tamaño real con el plano de OpenStreetMap: calles con su nombre, plazas, parques y edificios. Alrededor sigue el mapa del libro. 49 personajes a elegir y 15 misiones. Los personajes son de recorte, cabezones y con ojazos; el mundo lleva cielos, suelos, árboles y coches realistas. Los autores de esos materiales están en `CREDITOS.md`.
 
 ## Jugar
 
@@ -19,5 +19,5 @@ Cada vez que se sube un `Zafios_3_Mistery_Abierto.html` nuevo, GitHub compila el
 | Carpeta | Contenido |
 |---|---|
 | `app/` | Proyecto de la app de Android (Capacitor), iconos y pantalla de carga |
-| `fuente/` | Código del juego. `python3 build.py salida.html` genera el HTML |
+| `fuente/` | Código del juego. `npm install` y `python3 build.py salida.html` generan el HTML. El pueblo está en `src/guada.js` y `src/guada.json` |
 | `.github/workflows/` | La compilación en GitHub |

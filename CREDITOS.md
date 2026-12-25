@@ -15,3 +15,4 @@ Los personajes, los edificios, las misiones y el código son propios. Estos mate
 | Asfalto, roca y caminos | Poly Haven (vía Babylon.js y PlayCanvas) | CC0 |
 | Muro de piedra | ambientCG (vía PlayCanvas) | CC0 |
 | Ondas del agua | three.js | MIT |
+| Plano de Guadalcacín: calles, edificios, plazas y parques (`fuente/src/guada.json`) | [Colaboradores de OpenStreetMap](https://www.openstreetmap.org/copyright) | ODbL |

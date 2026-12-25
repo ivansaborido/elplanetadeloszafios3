@@ -1,22 +1,24 @@
 import * as THREE from 'three';
-import * as X from './tex.js';import {rnd,rr,pick,seed} from './tex.js';
+import * as X from './tex.js';import GD from './guada.json';import {rnd,rr,pick,seed} from './tex.js';
 const V3=THREE.Vector3;
 export const M=(x,y)=>[(x-512)*2,(y-768)*2];
 const mp=a=>a.map(p=>M(p[0],p[1]));
 export const LAND=[
  mp([[285,115],[255,135],[245,200],[215,255],[160,305],[120,350],[112,400],[130,470],[185,550],[250,590],[280,640],[292,700],[294,810],[290,900],[275,1000],[272,1100],[285,1190],[335,1260],[360,1340],[420,1400],[480,1460],[530,1482],[560,1470],[590,1400],[625,1330],[645,1270],[690,1190],[700,1130],[700,1050],[708,990],[698,930],[725,875],[790,860],[822,800],[850,695],[905,610],[960,520],[985,400],[975,340],[920,295],[860,285],[770,215],[700,235],[640,222],[580,238],[510,202],[410,203],[350,165]]),
  mp([[820,1045],[845,1085],[885,1145],[890,1215],[925,1245],[935,1330],[930,1420],[880,1440],[800,1445],[740,1430],[695,1395],[682,1350],[700,1290],[730,1200],[760,1120],[795,1080]]),
- mp([[90,725],[130,730],[175,765],[165,805],[135,860],[105,885],[100,840],[72,805],[80,765]])];
+ mp([[90,725],[130,730],[175,765],[165,805],[135,860],[105,885],[100,840],[72,805],[80,765]]),
+ [[-1520,330],[-1440,262],[-1240,276],[-1020,262],[-800,272],[-640,300],[-480,420],[-330,560],[-330,900],[-300,1120],[-330,1330],[-520,1372],[-760,1350],[-1000,1378],[-1260,1356],[-1470,1372],[-1530,1230],[-1505,980],[-1535,700]]];
+export const PX=-1010,PZ=850;let urbF=null;export const setUrb=f=>urbF=f;export const urb=(x,z)=>urbF?urbF(x,z):false;
 export const RIV=[
  [[275,250],[280,300],[325,325],[350,345],[430,340],[470,315],[520,308],[570,320],[598,350],[597,395],[570,430],[515,490],[478,555],[470,610],[495,655],[530,690],[537,760],[540,805],[565,818],[570,860],[588,905],[592,942],[590,1000],[583,1080],[600,1140],[625,1220],[645,1290],[665,1320]],
  [[470,600],[445,680],[415,765],[440,830],[460,900],[470,960],[520,1020],[575,1070],[585,1085]],
  [[278,500],[305,540],[312,585],[345,635],[430,645],[490,665]]].map(mp);
 const REG={mamazonia:mp([[285,115],[350,165],[305,190],[365,250],[375,320],[430,342],[402,370],[408,440],[375,560],[372,670],[300,810],[60,800],[60,300],[240,100]]),jubilandia:mp([[350,165],[1010,150],[1010,650],[855,695],[710,600],[640,440],[580,405],[430,342],[375,320],[365,250],[305,190]]),mistery:mp([[200,810],[300,812],[430,835],[500,882],[600,920],[665,990],[712,1000],[715,1200],[620,1520],[200,1500]])};
-export const RNAME={mamazonia:'Reino de Mamazonia',jubilandia:'Reino de Jubilandia',mistery:'Reino de Mistery',lavalandia:'Reino de Lavalandia',cerealia:'Reino de Cerealia',isla:'Isla de los Endebles',atolon:'Atolón de los Enamorados',mar:'Calzón Sea'};
+export const RNAME={mamazonia:'Reino de Mamazonia',jubilandia:'Reino de Jubilandia',mistery:'Reino de Mistery',guada:'Guadalcacín',lavalandia:'Reino de Lavalandia',cerealia:'Reino de Cerealia',isla:'Isla de los Endebles',atolon:'Atolón de los Enamorados',mar:'Calzón Sea'};
 export const ATOL=M(162,638);
 const inP=(p,x,z)=>{let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const a=p[i],b=p[j];if((a[1]>z)!=(b[1]>z)&&x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0])c=!c}return c};
 const sdP=(p,x,z,cl=1)=>{let d=1e18;for(let i=cl?0:1,n=p.length;i<n;i++){const a=p[(i-1+n)%n],b=p[i],ex=b[0]-a[0],ez=b[1]-a[1],wx=x-a[0],wz=z-a[1],t=Math.max(0,Math.min(1,(wx*ex+wz*ez)/(ex*ex+ez*ez))),dx=wx-ex*t,dz=wz-ez*t;d=Math.min(d,dx*dx+dz*dz)}return Math.sqrt(d)};
-export function region(x,z){if(Math.hypot(x-ATOL[0],z-ATOL[1])<120)return'atolon';if(inP(LAND[1],x,z))return'cerealia';if(inP(LAND[2],x,z))return'isla';if(!inP(LAND[0],x,z))return'mar';for(const k in REG)if(inP(REG[k],x,z))return k;return'lavalandia'}
+export function region(x,z){if(Math.hypot(x-ATOL[0],z-ATOL[1])<120)return'atolon';if(inP(LAND[1],x,z))return'cerealia';if(inP(LAND[2],x,z))return'isla';if(!inP(LAND[0],x,z))return inP(LAND[3],x,z)?'guada':'mar';for(const k in REG)if(inP(REG[k],x,z))return k;return'lavalandia'}
 // ruido
 const P=new Uint8Array(512);{let s=9;const a=[...Array(256).keys()];for(let i=255;i>0;i--){s=(s*16807)%2147483647;const j=s%(i+1);[a[i],a[j]]=[a[j],a[i]]}for(let i=0;i<512;i++)P[i]=a[i&255]}
 const n2=(x,y)=>{const i=Math.floor(x),j=Math.floor(y),f=x-i,g=y-j,u=f*f*(3-2*f),v=g*g*(3-2*g),h=(a,b)=>P[P[a&255]+(b&255)]/255;return(h(i,j)*(1-u)+h(i+1,j)*u)*(1-v)+(h(i,j+1)*(1-u)+h(i+1,j+1)*u)*v};
@@ -25,29 +27,30 @@ const ss=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)};
 const mix=(a,b,t)=>a+(b-a)*t;
 // ---- lugares
 export const L={};const place=(k,x,y,n)=>{const p=M(x,y);L[k]={x:p[0],z:p[1],n}};
-place('town',415,1120,'Mistery');place('cortijo',556,1172,'Cortijo de Lily');place('jardin',545,1186,'Jardín de los Caídos');place('casatono',612,1312,'Casa de Toño');place('hacienda',645,985,'Hacienda del Patrón');place('catedral',645,985,'La Catedral');place('charca',592,942,'La Charca');place('aeropuerto',352,878,'Aeropuerto BdE');place('ensaimada',345,1010,'La Ensaimada Caliente');place('campamento',470,1255,'Patrulla Malina');place('chabolo',492,790,'Mundo Chabolo');place('castillo',575,625,'Castillo Real');place('capital',640,715,'Lavalandia');place('jubilandia',660,345,'Jubilandia City');place('pelito',240,268,'Aldea de Pelito');place('anacardo',262,560,'Monte Anacardo');place('atolon',162,638,'Atolón');place('isla',118,790,'Isla de los Endebles');place('cerealia',735,1325,'Cerealia City');place('feria',415,1262,'Feria de Mistery');place('bosque',520,930,'Bosque de eucaliptos');place('minas',330,240,'Minas');L.mistery=L.town;
-const PADS=[['town',206,176,4,30],['cortijo',42,46,5.2,26],['hacienda',74,92,5,26],['aeropuerto',150,44,4.4,30],['ensaimada',38,34,4.6,24],['campamento',36,30,4.6,22],['chabolo',44,40,4,22],['castillo',62,56,17,60],['capital',92,64,7,34],['jubilandia',104,82,7,34],['pelito',46,46,6,26],['cerealia',72,60,3.8,28],['feria',92,62,3.8,24],['casatono',20,17,2.3,16],['anacardo',30,30,5,24]].map(([k,hw,hd,y,b])=>({k,x:L[k].x,z:L[k].z,hw,hd,y,b}));
+L.town={x:PX-27,z:PZ-30,n:'Guadalcacín'};place('cortijo',556,1172,'Cortijo de Lily');L.jardin={x:PX+(930-700)*.5984,z:PZ+(214-900)*.5984,n:'Jardín de los Caídos'};place('casatono',612,1312,'Casa de Toño');place('hacienda',645,985,'Hacienda del Patrón');place('catedral',645,985,'La Catedral');place('charca',592,942,'La Charca');place('aeropuerto',352,878,'Aeropuerto BdE');place('ensaimada',345,1010,'La Ensaimada Caliente');place('campamento',470,1255,'Patrulla Malina');place('chabolo',492,790,'Mundo Chabolo');place('castillo',575,625,'Castillo Real');place('capital',640,715,'Lavalandia');place('jubilandia',660,345,'Jubilandia City');place('pelito',240,268,'Aldea de Pelito');place('anacardo',262,560,'Monte Anacardo');place('atolon',162,638,'Atolón');place('isla',118,790,'Isla de los Endebles');place('cerealia',735,1325,'Cerealia City');L.feria={x:-549,z:760,n:'Feria de Guadalcacín'};place('bosque',520,930,'Bosque de eucaliptos');place('minas',330,240,'Minas');L.mistery=L.town;
+const PADS=[{k:'town',x:-938,z:810,hw:500,hd:498,y:3.9,b:34},...[['cortijo',42,46,5.2,26],['hacienda',74,92,5,26],['aeropuerto',150,44,4.4,30],['ensaimada',38,34,4.6,24],['campamento',36,30,4.6,22],['chabolo',44,40,4,22],['castillo',62,56,17,60],['capital',92,64,7,34],['jubilandia',104,82,7,34],['pelito',46,46,6,26],['cerealia',72,60,3.8,28],['feria',92,62,3.8,24],['casatono',20,17,2.3,16],['anacardo',30,30,5,24]].map(([k,hw,hd,y,b])=>({k,x:L[k].x,z:L[k].z,hw,hd,y,b}))];
 // ---- red de carreteras
 export const nodes={},edges=[];const N=(k,x,z)=>nodes[k]={k,x,z,e:[]};
-const TX=[-190,-114,-38,38,114,190],TZ=[-156,-78,0,78,156];const tc=L.town;
-TX.forEach((x,i)=>TZ.forEach((z,j)=>N(`t${i}_${j}`,tc.x+x,tc.z+z)));
+GD.n.forEach((p,i)=>N('g'+i,PX+p[0],PZ+p[1]));
 const pn=(k,x,y)=>{const p=M(x,y);N(k,p[0],p[1])};
-pn('air',352,912);pn('w1',303,1000);pn('w2',302,1120);pn('nor',408,985);pn('cor',545,1146);pn('cas',596,1296);pn('fer',415,1222);pn('camp',470,1226);pn('hac',664,1040);pn('hacN',672,930);pn('brS',628,1100);pn('chb',455,765);pn('chb2',520,775);pn('cap',640,752);pn('capN',640,676);pn('cst',612,626);pn('jS',660,392);pn('jW',620,345);pn('cj',521,1205);pn('cg',556,1202);pn('catN',645,1003);pn('cgt',577,663);pn('jN',660,298);pn('jE',718,345);pn('mam',430,395);pn('mam2',270,395);pn('pel',240,292);pn('ana',234,520);pn('c1',735,1292);pn('c2',776,1325);pn('c3',735,1358);pn('c4',694,1325);pn('cE',850,1250);pn('cE2',870,1360);pn('S1',415,1300);pn('S2',470,1400);pn('S3',345,1250);pn('jF',860,400);pn('jF2',830,560);
+pn('air',352,912);pn('m0',415,1120);pn('w1',303,1000);pn('w2',302,1120);pn('nor',408,985);pn('cor',545,1146);pn('cas',596,1296);pn('fer',415,1222);pn('camp',470,1226);pn('hac',664,1040);pn('hacN',672,930);pn('brS',628,1100);pn('chb',455,765);pn('chb2',520,775);pn('cap',640,752);pn('capN',640,676);pn('cst',612,626);pn('jS',660,392);pn('jW',620,345);pn('cj',521,1205);pn('cg',556,1202);pn('catN',645,1003);pn('cgt',577,663);pn('jN',660,298);pn('jE',718,345);pn('mam',430,395);pn('mam2',270,395);pn('pel',240,292);pn('ana',234,520);pn('c1',735,1292);pn('c2',776,1325);pn('c3',735,1358);pn('c4',694,1325);pn('cE',850,1250);pn('cE2',870,1360);pn('S1',415,1300);pn('S2',470,1400);pn('S3',345,1250);pn('jF',860,400);pn('jF2',830,560);
 const E=(a,b,via=[],w=9,o={})=>{const A=nodes[a],B=nodes[b];const pts=[[A.x,A.z],...via.map(v=>M(v[0],v[1])),[B.x,B.z]];const e={a,b,w,o,pts:smooth(pts,o.st)};e.len=0;for(let i=1;i<e.pts.length;i++)e.len+=Math.hypot(e.pts[i][0]-e.pts[i-1][0],e.pts[i][1]-e.pts[i-1][1]);edges.push(e);A.e.push(e);B.e.push(e)};
 function smooth(p,st){if(p.length<3){const [a,b]=p,n=Math.max(1,Math.round(Math.hypot(a[0]-b[0],a[1]-b[1])/4)),o=[];for(let i=0;i<=n;i++)o.push([mix(a[0],b[0],i/n),mix(a[1],b[1],i/n)]);return o}const c=new THREE.CatmullRomCurve3(p.map(q=>new V3(q[0],0,q[1])),false,'centripetal');const n=Math.round(c.getLength()/4);return c.getSpacedPoints(n).map(q=>[q.x,q.z])}
-for(let i=0;i<6;i++)for(let j=0;j<5;j++){if(i<5)E(`t${i}_${j}`,`t${i+1}_${j}`,[],11,{st:1});if(j<4)E(`t${i}_${j}`,`t${i}_${j+1}`,[],11,{st:1})}
-E('t2_0','nor',[[402,1010]]);E('nor','air',[[380,935]]);E('air','w1',[[315,935]]);E('w1','w2',[[298,1060]]);E('w2','t0_2');E('nor','chb',[[440,930],[462,860],[455,800]]);E('chb','chb2',[[485,760]]);E('chb2','cap',[[560,768],[600,762]]);
-E('t5_2','cor',[[525,1130]]);E('cor','brS',[[580,1125]]);E('cor','cj',[[523,1172]]);E('cj','cas',[[534,1240],[566,1276]]);E('cj','cg',[[538,1206]],7);E('catN','hac',[[672,1012]],8);E('capN','cgt',[[612,670]],8);E('brS','hac',[[655,1075]]);E('hac','hacN',[[692,1000],[690,960]]);E('hacN','cap',[[690,880],[694,800]]);E('cap','capN',[[690,745],[694,690]]);E('capN','cst',[[630,650]]);E('cst','jS',[[618,560],[630,480]]);E('jS','jW',[[624,392]]);E('jS','jE',[[712,392]]);E('jE','jN',[[712,300]]);E('jN','jW',[[624,300]]);E('jW','mam',[[540,368],[480,380]]);E('mam','mam2',[[350,410]]);E('mam2','pel',[[246,350]],7);E('mam2','ana',[[236,450]],7);
-E('t2_4','fer');E('fer','camp',[[445,1220]],8);E('fer','S1',[[362,1228],[360,1290]],8);E('S1','S2',[[430,1360]]);E('S2','cas',[[540,1390],[575,1335]]);E('t0_4','S3',[[325,1215]]);E('S3','S1',[[372,1312]]);
+GD.e.forEach(([a,b,w,n,p])=>{const v=[];for(let i=2;i<p.length-2;i+=2)v.push([(PX+p[i])/2+512,(PZ+p[i+1])/2+768]);E('g'+a,'g'+b,v,w,{st:1,g:1,i:n})});
+const gN=(x,y)=>{const X=PX+(x-700)*.5984,Z=PZ+(y-900)*.5984;let b,d=1e9;GD.n.forEach((p,i)=>{const q=Math.hypot(PX+p[0]-X,PZ+p[1]-Z);if(q<d){d=q;b='g'+i}});return b};
+E(gN(1648,667),'w2',[],8);E(gN(1278,1571),'S3',[[205,1388],[268,1362],[318,1300]],8);E('w2','m0',[[355,1132]]);E('m0','S3',[[362,1190]]);
+E('m0','nor',[[402,1010]]);E('nor','air',[[380,935]]);E('air','w1',[[315,935]]);E('w1','w2',[[298,1060]]);E('nor','chb',[[440,930],[462,860],[455,800]]);E('chb','chb2',[[485,760]]);E('chb2','cap',[[560,768],[600,762]]);
+E('m0','cor',[[525,1130]]);E('cor','brS',[[580,1125]]);E('cor','cj',[[523,1172]]);E('cj','cas',[[534,1240],[566,1276]]);E('cj','cg',[[538,1206]],7);E('catN','hac',[[672,1012]],8);E('capN','cgt',[[612,670]],8);E('brS','hac',[[655,1075]]);E('hac','hacN',[[692,1000],[690,960]]);E('hacN','cap',[[690,880],[694,800]]);E('cap','capN',[[690,745],[694,690]]);E('capN','cst',[[630,650]]);E('cst','jS',[[618,560],[630,480]]);E('jS','jW',[[624,392]]);E('jS','jE',[[712,392]]);E('jE','jN',[[712,300]]);E('jN','jW',[[624,300]]);E('jW','mam',[[540,368],[480,380]]);E('mam','mam2',[[350,410]]);E('mam2','pel',[[246,350]],7);E('mam2','ana',[[236,450]],7);
+E('m0','fer');E('fer','camp',[[445,1220]],8);E('fer','S1',[[362,1228],[360,1290]],8);E('S1','S2',[[430,1360]]);E('S2','cas',[[540,1390],[575,1335]]);E('S3','S1',[[372,1312]]);
 E('c1','c2',[[775,1293]],8);E('c2','c3',[[775,1357]],8);E('c3','c4',[[695,1357]],8);E('c4','c1',[[695,1293]],8);E('c2','cE',[[820,1290]],8);E('cE','cE2',[[895,1300]],8);E('cE2','c3',[[800,1395]],8);E('jE','jF',[[790,350]]);E('jF','jF2',[[890,480]]);E('jF2','capN',[[740,640]]);
-export const BLOCKS=[];for(let i=0;i<5;i++)for(let j=0;j<4;j++){const x0=TX[i]+5.5,x1=TX[i+1]-5.5,z0=TZ[j]+5.5,z1=TZ[j+1]-5.5;BLOCKS.push({i,j,x:tc.x+(x0+x1)/2,z:tc.z+(z0+z1)/2,hw:(x1-x0)/2,hd:(z1-z0)/2})}
+
 // ---- rejillas
-const S=8,NX=273,NZ=393,X0=-1088,Z0=-1568;const HT=new Float32Array(NX*NZ),RD=new Float32Array(NX*NZ).fill(99);export const GRID={S,NX,NZ,X0,Z0,HT};
-const RS=4,RNX=545,RNZ=785;const rD=new Float32Array(RNX*RNZ).fill(99),rY=new Float32Array(RNX*RNZ),rB=new Uint8Array(RNX*RNZ);
+const S=8,NX=337,NZ=393,X0=-1600,Z0=-1568;const HT=new Float32Array(NX*NZ),RD=new Float32Array(NX*NZ).fill(99);export const GRID={S,NX,NZ,X0,Z0,HT};
+const RS=4,RNX=673,RNZ=785;const rD=new Float32Array(RNX*RNZ).fill(99),rY=new Float32Array(RNX*RNZ),rB=new Uint8Array(RNX*RNZ);
 function rawH(x,z){let d=-1e9;for(const p of LAND){const s=sdP(p,x,z);d=Math.max(d,inP(p,x,z)?s:-s)}
   const ar=Math.hypot(x-ATOL[0],z-ATOL[1]),ang=Math.atan2(z-ATOL[1],x-ATOL[0]);if(ar<130){const gap=ss(.25,.55,Math.abs(ang-1.2));const w=16-Math.abs(ar-62)+fbm(x*.05,z*.05)*8;if(gap>.5)d=Math.max(d,w*.9);else d=Math.max(d,-6)}
   if(d<0)return -Math.min(16,.35-d*.13);
-  const r=region(x,z);const am={mistery:9,lavalandia:17,mamazonia:20,jubilandia:22,cerealia:6,isla:12,atolon:1}[r]||8;
+  const r=region(x,z);const am={mistery:9,lavalandia:17,mamazonia:20,jubilandia:22,cerealia:6,guada:5,isla:12,atolon:1}[r]||8;
   let h=1.1+Math.min(1,d/16)*2+ss(25,150,d)*(fbm(x*.0062+3,z*.0062)*am*1.5-am*.42);
   const m=M(300,185),md=Math.hypot((x-m[0])*.85,z-m[1]);h+=Math.pow(ss(210,0,md),1.35)*(105+75*Math.abs(fbm(x*.016,z*.016,5)-.5)*2.6)*ss(8,70,d);
   for(const [hx,hy,hh,hr] of[[820,300,42,150],[900,480,30,130],[760,520,26,120],[440,480,22,110],[330,1160,0,1],[620,860,0,1]])h+=ss(hr,0,Math.hypot(x-M(hx,hy)[0],z-M(hx,hy)[1]))*hh*(.7+fbm(x*.02,z*.02)*.6);
@@ -64,7 +67,7 @@ export function genTerrain(){
     if(!e.o.st){const a=nodes[e.a],b=nodes[e.b];for(let q=0;q<14;q++){const c=y.slice();for(let i=1;i<n-1;i++){if(br[i]){y[i]=Math.max(5.2,(c[i-1]+c[i]*2+c[i+1])/4);continue}y[i]=(c[i-1]+c[i]*2+c[i+1])/4}}}
     e.y=y}
   // nodos: misma altura
-  for(const k in nodes){const nd=nodes[k];let s=0,c=0;for(const e of nd.e){s+=e.a==k?e.y[0]:e.y[e.y.length-1];c++}nd.y=k[0]=='t'?4:s/c}
+  for(const k in nodes){const nd=nodes[k];let s=0,c=0;for(const e of nd.e){s+=e.a==k?e.y[0]:e.y[e.y.length-1];c++}nd.y=k[0]=='g'?4:s/c}
   for(const e of edges){const n=e.y.length,A=nodes[e.a].y-e.y[0],B=nodes[e.b].y-e.y[n-1],q=Math.min(n-1,14);for(let i=0;i<n;i++){e.y[i]+=A*ss(q,0,i)+B*ss(q,0,n-1-i)}
     for(let i=0;i<n;i++){const [x,z]=e.pts[i],R=26,i0=Math.floor((x-R-X0)/S),j0=Math.floor((z-R-Z0)/S);
       if(!e.br[i])for(let j=j0;j<=j0+8;j++)for(let a=i0;a<=i0+8;a++){if(a<0||j<0||a>=NX||j>=NZ)continue;const d=Math.hypot(X0+a*S-x,Z0+j*S-z),k=j*NX+a;if(d<RD[k]){RD[k]=d;(genTerrain.y||(genTerrain.y=new Float32Array(NX*NZ)))[k]=e.y[i]}}
@@ -80,7 +83,7 @@ export const plats=[];// plataformas {x,z,hw,hd,c,s,y}
 const pg=new Map(),cg=new Map();const CK=(x,z)=>((x+4000)>>5)*4096+((z+4000)>>5);
 const reg=(g,o,r)=>{for(let x=o.x-r;x<=o.x+r+31;x+=32)for(let z=o.z-r;z<=o.z+r+31;z+=32){const k=CK(Math.min(x,o.x+r),Math.min(z,o.z+r));let a=g.get(k);if(!a)g.set(k,a=[]);if(!a.includes(o))a.push(o)}};
 export function plat(x,z,w,d,y,rot=0,slope=0){const o={x,z,hw:w/2,hd:d/2,c:Math.cos(rot),s:Math.sin(rot),y,slope};plats.push(o);reg(pg,o,Math.hypot(w,d)/2);return o}
-export function ground(x,z,y=1e3){let h=terr(x,z);const i=Math.round((x-X0)/RS),j=Math.round((z-Z0)/RS);if(i>=0&&j>=0&&i<RNX&&j<RNZ){const k=j*RNX+i;if(rD[k]<.8){const ry=rY[k]+.09;if(rB[k]){if(y>ry-2.2)h=Math.max(h,ry)}else h=Math.max(h,ry)}}
+export function ground(x,z,y=1e3){let h=terr(x,z);if(h<4.12&&h>3&&urb(x,z))h=4.12;const i=Math.round((x-X0)/RS),j=Math.round((z-Z0)/RS);if(i>=0&&j>=0&&i<RNX&&j<RNZ){const k=j*RNX+i;if(rD[k]<.8){const ry=rY[k]+.09;if(rB[k]){if(y>ry-2.2)h=Math.max(h,ry)}else h=Math.max(h,ry)}}
   const a=pg.get(CK(x,z));if(a)for(const o of a){const dx=x-o.x,dz=z-o.z,u=dx*o.c-dz*o.s,v=dx*o.s+dz*o.c;if(Math.abs(u)<=o.hw&&Math.abs(v)<=o.hd){const py=o.y+o.slope*v;if(y>py-1.1&&py>h)h=py}}
   const b=cg.get(CK(x,z));if(b)for(const o of b){if(y<o.y1-.5||o.y1<=h)continue;const dx=x-o.x,dz=z-o.z,u=dx*o.c-dz*o.s,v=dx*o.s+dz*o.c;if(Math.abs(u)<=o.hw&&Math.abs(v)<=o.hd)h=o.y1}
   return h}
