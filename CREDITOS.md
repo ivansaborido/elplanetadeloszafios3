@@ -16,3 +16,13 @@ Los personajes, los edificios, las misiones y el código son propios. Estos mate
 | Muro de piedra | ambientCG (vía PlayCanvas) | CC0 |
 | Ondas del agua | three.js | MIT |
 | Plano de Guadalcacín: calles, edificios, plazas y parques (`fuente/src/guada.json`) | [Colaboradores de OpenStreetMap](https://www.openstreetmap.org/copyright) | ODbL |
+
+## Motores
+
+| Pieza | Autor | Licencia |
+|---|---|---|
+| Física: [Jolt Physics](https://github.com/jrouwe/JoltPhysics) y [JoltPhysics.js](https://github.com/jrouwe/JoltPhysics.js) | Jorrit Rouwe | MIT |
+| Rutas a pie: [Recast Navigation](https://github.com/recastnavigation/recastnavigation) | Mikko Mononen | zlib |
+| [recast-navigation-js](https://github.com/isaac-mason/recast-navigation-js) | Isaac Mason | MIT |
+| [meshoptimizer](https://github.com/zeux/meshoptimizer) | Arseny Kapoulkine | MIT |
+| [three.js](https://github.com/mrdoob/three.js) | Autores de three.js | MIT |

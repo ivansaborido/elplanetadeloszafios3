@@ -83,6 +83,10 @@ export const plats=[];// plataformas {x,z,hw,hd,c,s,y}
 const pg=new Map(),cg=new Map();const CK=(x,z)=>((x+4000)>>5)*4096+((z+4000)>>5);
 const reg=(g,o,r)=>{for(let x=o.x-r;x<=o.x+r+31;x+=32)for(let z=o.z-r;z<=o.z+r+31;z+=32){const k=CK(Math.min(x,o.x+r),Math.min(z,o.z+r));let a=g.get(k);if(!a)g.set(k,a=[]);if(!a.includes(o))a.push(o)}};
 export function plat(x,z,w,d,y,rot=0,slope=0){const o={x,z,hw:w/2,hd:d/2,c:Math.cos(rot),s:Math.sin(rot),y,slope};plats.push(o);reg(pg,o,Math.hypot(w,d)/2);return o}
+// suelo sin edificios y lista de sólidos por celda, para la física
+export function suelo(x,z){let h=terr(x,z);if(h<4.12&&h>3&&urb(x,z))h=4.12;const i=Math.round((x-X0)/RS),j=Math.round((z-Z0)/RS);if(i>=0&&j>=0&&i<RNX&&j<RNZ){const k=j*RNX+i;if(rD[k]<.8)h=Math.max(h,rY[k]+.09)}return h}
+export const solidosEn=(x,z)=>{const k=CK(x,z);return[...(cg.get(k)||[]).map(o=>[o,0]),...(pg.get(k)||[]).map(o=>[o,1])]};
+export const todosSolidos=()=>[...new Set([...cg.values()].flat())];
 export function ground(x,z,y=1e3){let h=terr(x,z);if(h<4.12&&h>3&&urb(x,z))h=4.12;const i=Math.round((x-X0)/RS),j=Math.round((z-Z0)/RS);if(i>=0&&j>=0&&i<RNX&&j<RNZ){const k=j*RNX+i;if(rD[k]<.8){const ry=rY[k]+.09;if(rB[k]){if(y>ry-2.2)h=Math.max(h,ry)}else h=Math.max(h,ry)}}
   const a=pg.get(CK(x,z));if(a)for(const o of a){const dx=x-o.x,dz=z-o.z,u=dx*o.c-dz*o.s,v=dx*o.s+dz*o.c;if(Math.abs(u)<=o.hw&&Math.abs(v)<=o.hd){const py=o.y+o.slope*v;if(y>py-1.1&&py>h)h=py}}
   const b=cg.get(CK(x,z));if(b)for(const o of b){if(y<o.y1-.5||o.y1<=h)continue;const dx=x-o.x,dz=z-o.z,u=dx*o.c-dz*o.s,v=dx*o.s+dz*o.c;if(Math.abs(u)<=o.hw&&Math.abs(v)<=o.hd)h=o.y1}
