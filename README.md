@@ -19,5 +19,5 @@ Cada vez que se sube un `Zafios_3_Mistery_Abierto.html` nuevo, GitHub compila el
 | Carpeta | Contenido |
 |---|---|
 | `app/` | Proyecto de la app de Android (Capacitor), iconos y pantalla de carga |
-| `fuente/` | Código del juego. `npm install` y `python3 build.py salida.html` generan el HTML. El pueblo está en `src/guada.js`, `src/guada.json` y `src/pueblo.js`; la física, en `src/fisica.js`; las rutas a pie, en `src/rutas.js`, y las explosiones, en `src/explosion.js`. Si cambias calles o edificios, vuelve a generar la malla de rutas con `nav.mjs` |
+| `fuente/` | Código del juego. `npm install` y `python3 build.py salida.html` generan el HTML. El pueblo está en `src/guada.js`, `src/guada.json` y `src/pueblo.js`; la física, en `src/fisica.js`; las fachadas, en `src/fachadas.js`; helicópteros, aviones y motos nuevos, en `src/vuelo.js`; las rutas a pie, en `src/rutas.js`, y las explosiones, en `src/explosion.js`. Si cambias calles o edificios, vuelve a generar la malla de rutas con `nav.mjs` |
 | `.github/workflows/` | La compilación en GitHub |
