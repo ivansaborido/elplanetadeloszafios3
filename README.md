@@ -4,6 +4,10 @@ Juego de mundo abierto en 3D sobre la última parte de la trilogía de humor de 
 
 La acción arranca en Guadalcacín, hecho a tamaño real con el plano de OpenStreetMap: calles con su nombre, plazas, parques y edificios. La parroquia, el ayuntamiento, la Plaza de la Artesanía y las calles de naranjos están modelados a mano. Alrededor sigue el mapa del libro. 49 personajes a elegir y 15 misiones. Los personajes son de recorte, cabezones y con ojazos; el mundo lleva cielos, suelos, árboles y coches realistas. Los autores de esos materiales están en `CREDITOS.md`.
 
+## Modo historia
+
+Las 15 misiones se juegan seguidas, en el orden del libro (capítulos 24 a 37), con una página narrada antes de cada una y el personaje que toca. Los textos están en `fuente/src/historia.js`; las misiones, en `fuente/src/missions.js`. Los capítulos 30, 34 y 36 no tienen misión propia.
+
 ## Jugar
 
 - App de Android: pestaña **Releases**, archivo `Zafios-III.apk`.
