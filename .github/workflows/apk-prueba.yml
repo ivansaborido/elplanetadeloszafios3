@@ -35,7 +35,7 @@ jobs:
           npm run preparar
           npx cap add android
           npx capacitor-assets generate --android --iconBackgroundColor '#c22a4a' --splashBackgroundColor '#14101f' || echo "Iconos: se usan los de serie"
-          npm run ajustar
+          GITHUB_RUN_NUMBER=3 npm run ajustar
           npx cap sync android
 
       - name: Compilar APK
